@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Home - Campus EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="home-container">
+    <h1 class="home-title">Campus EventHub</h1>
+    <p class="home-subtitle">
+      See what’s happening on campus and join activities you like.
+    </p>
+
+    <% if (banners && banners.length) { %>
+      <!-- Highlights / Banner 區（可點擊跳活動詳情） -->
+      <section class="home-section">
+        <h2 class="home-section-title">Highlights</h2>
+        <div class="banner-grid">
+          <% banners.forEach(function(b) { %>
+            <a class="banner-card" href="/events/<%= b.id %>">
+              <h3><%= b.title %></h3>
+              <p><%= b.subtitle %></p>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+
+    <% if (recommendedEvents && recommendedEvents.length) { %>
+      <!-- 推薦活動 -->
+      <section class="home-section">
+        <div class="events-top-bar">
+          <h2 class="home-section-title">Recommended for you</h2>
+          <a href="/events" class="btn-link btn-link-secondary">
+            View all events
+          </a>
+        </div>
+
+        <div class="event-grid">
+          <% recommendedEvents.forEach(function(ev) { %>
+            <div class="event-card">
+              <div class="event-body">
+                <h3 class="event-title"><%= ev.title %></h3>
+                <div class="event-meta">
+                  <span><%= ev.time %></span>
+                  <span class="event-meta-dot"></span>
+                  <span><%= ev.location %></span>
+                </div>
+
+                <div class="event-detail-actions">
+                  <% if (ev.id) { %>
+                    <a href="/events/<%= ev.id %>" class="btn-link detail-main-btn">
+                      View details
+                    </a>
+                  <% } else { %>
+                    <a href="/events" class="btn-link detail-main-btn">
+                      View in list
+                    </a>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+
+    <% if (announcements && announcements.length) { %>
+      <!-- 公告 -->
+      <section class="home-section">
+        <h2 class="home-section-title">Announcements</h2>
+        <ul class="announcement-list">
+          <% announcements.forEach(function(msg) { %>
+            <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      </section>
+    <% } %>
+
+    <!-- 底部活動分類快捷入口（M18 快捷入口） -->
+    <section class="home-section">
+      <h2 class="home-section-title">Quick categories</h2>
+      <div class="home-actions">
+        <a href="/events?tag=academic" class="btn-link">Academic</a>
+        <a href="/events?tag=music" class="btn-link">Music & Arts</a>
+        <a href="/events?tag=sport" class="btn-link">Sports</a>
+        <a href="/events?tag=volunteer" class="btn-link">Volunteering</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
